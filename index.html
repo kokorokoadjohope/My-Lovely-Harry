@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f4">
+  <title>My HarryJay ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#f7b7c8;--rose:#d94f78;--wine:#87334f;--cream:#fff8f5;--ink:#543342}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 12% 12%,#ffe1e9 0 2px,transparent 3px),radial-gradient(circle at 88% 24%,#f8c5d2 0 2px,transparent 3px),linear-gradient(145deg,#fff8f6,#ffeaf0 55%,#fff5f0);background-size:46px 46px,58px 58px,auto}
+    button{font:inherit;cursor:pointer}
+    .screen{display:none;min-height:100vh;padding:34px 18px 48px;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .screen.active{display:flex;animation:appear .55s ease both}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .wrap{width:min(760px,100%);margin:auto;text-align:center;position:relative;z-index:1}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:#b76a81;font-weight:700}
+    h1,h2{font-family:'Playfair Display',serif;color:var(--wine);line-height:1.13}
+    h1{font-size:clamp(2.5rem,8vw,5rem);margin:18px 0}
+    h2{font-size:clamp(2rem,6vw,3.2rem);margin:12px 0 22px}
+    p{line-height:1.75}
+    .hero-card,.letter-card,.question-card{background:#ffffffd9;border:1px solid #fff;box-shadow:0 20px 65px #9d52621c;border-radius:30px;padding:clamp(26px,6vw,54px);backdrop-filter:blur(8px)}
+    .heart{font-size:3.2rem;display:inline-block;filter:drop-shadow(0 8px 8px #d94f7833);animation:beat 1.5s infinite}
+    @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1)}}
+    .sub{font-size:1.05rem;color:#916475;max-width:500px;margin:0 auto 28px}
+    .btn{border:0;border-radius:999px;padding:14px 25px;font-weight:700;transition:.2s;box-shadow:0 8px 20px #c34e702b}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:linear-gradient(135deg,#e97898,#c94470);color:white}
+    .soft{background:#fff0f4;color:#a33f61;border:1px solid #f5c5d2}
+    .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+    .tiny{font-size:.8rem;color:#ad8291;margin-top:22px}
+    .letter-card{text-align:left;max-width:720px}
+    .letter-top{text-align:center;margin-bottom:24px}
+    .letter-text{font-family:'Playfair Display',serif;font-size:clamp(1.05rem,2.7vw,1.28rem);line-height:1.95;color:#684354;white-space:pre-line}
+    .signoff{font-family:'Playfair Display',serif;font-style:italic;text-align:right;color:var(--rose);font-size:1.3rem;margin-top:22px}
+    .question-card{max-width:620px}
+    .no-message{min-height:26px;margin-top:18px;color:#a34c69;font-size:.95rem}
+    .gallery-wrap{width:min(1000px,100%);margin:auto;position:relative;z-index:1;text-align:center}
+    .gallery-intro{color:#8f6071;margin:0 auto 25px;max-width:520px}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .photo{background:white;padding:8px 8px 22px;border-radius:9px;box-shadow:0 10px 24px #72334724;transform:rotate(var(--tilt));transition:.25s}
+    .photo:hover{transform:rotate(0) scale(1.035);z-index:2}
+    .photo img{width:100%;height:220px;object-fit:cover;border-radius:5px;display:block}
+    .photo span{display:block;font-family:'Playfair Display',serif;color:#9a506a;font-size:.9rem;margin-top:9px}
+    .end-note{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--wine);margin:30px 0 8px}
+    .float{position:absolute;color:#e98ba6;opacity:.55;font-size:22px;animation:drift 7s ease-in-out infinite;pointer-events:none}
+    .f1{top:8%;left:8%}.f2{right:9%;top:18%;animation-delay:1s}.f3{bottom:12%;left:12%;animation-delay:2s}.f4{right:12%;bottom:10%;animation-delay:3s}
+    @keyframes drift{50%{transform:translateY(-18px) rotate(12deg)}}
+    .back{margin-top:22px;background:transparent;border:0;color:#a45a73;text-decoration:underline}
+    /* The welcome page has its own bold red romantic palette. */
+    #welcome{
+      background:
+        radial-gradient(circle at 12% 12%,#ffb0b8 0 2px,transparent 3px),
+        radial-gradient(circle at 88% 24%,#ffccd0 0 2px,transparent 3px),
+        linear-gradient(145deg,#8f1029,#c51f3b 52%,#ef5360);
+      background-size:46px 46px,58px 58px,auto;
+    }
+    #welcome .hero-card{
+      background:linear-gradient(145deg,#fff8f5f2,#ffe5e5f2);
+      border:1px solid #ffd1d1;
+      box-shadow:0 24px 70px #4d061d66;
+    }
+    #welcome .eyebrow{color:#a52a3e}
+    #welcome h1,#welcome h2{color:#8e1730}
+    #welcome .sub{color:#874555}
+    #welcome .heart{filter:drop-shadow(0 8px 8px #b51d3b55)}
+    #welcome .primary{background:linear-gradient(135deg,#ed4055,#a90e2d);color:white;box-shadow:0 8px 22px #9f102d44}
+    #welcome .tiny{color:#a35b69}
+    #welcome .float{color:#fff0f0;opacity:.78}
+    @media(max-width:650px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo img{height:190px}.screen{padding:22px 13px 36px}.hero-card,.letter-card,.question-card{border-radius:24px}}
+    @media(max-width:390px){.photo img{height:150px}.btn{padding:13px 20px}}
+  </style>
+</head>
+<body>
+  <section class="screen active" id="welcome">
+    <span class="float f1">♡</span><span class="float f2">✿</span><span class="float f3">♥</span><span class="float f4">♡</span>
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="eyebrow">A little something for you</div>
+        <div class="heart">💗</div>
+        <h1>My HarryJay</h1>
+        <p class="sub">Some feelings are too special to fit into an ordinary message… so I made you a little corner of the internet.</p>
+        <h2 style="font-size:clamp(1.8rem,5vw,2.7rem)">Will you be my boyfriend for a long time?</h2>
+        <p class="sub">Before you answer, I have something I want you to read. ♡</p>
+        <button class="btn primary" onclick="showScreen('letter')">Open my heart <span>♡</span></button>
+        <div class="tiny">Made with love, just for you.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="letter">
+    <span class="float f1">♡</span><span class="float f2">♥</span><span class="float f3">✿</span>
+    <div class="wrap">
+      <div class="letter-card">
+        <div class="letter-top">
+          <div class="eyebrow">A letter from my heart</div>
+          <div class="heart" style="font-size:2.4rem">💌</div>
+          <h2>Dear HarryJay,</h2>
+        </div>
+        <div class="letter-text">I know we've only been dating for a few weeks now, but the connection is really there. We vibe really well, the physical chemistry is there, and so is everything else.
+
+I would love to share all my fears, worries, and happy moments with you. I know I haven't completely shared everything because I sometimes feel it might be kind of weird or that I won't know how to explain it. There are things I want to tell you but don't know how to bring up yet. I will, with time.
+
+You're a cool guy: very serious, sexy, hardworking, relentless, lovely, and a very good gentleman who knows how to take care of his people.
+
+Keep being you. I love you, and I hope this lasts a long time and becomes something beautiful.</div>
+        <div class="signoff">With love, always ♡</div>
+        <div class="btn-row"><button class="btn primary" onclick="showScreen('question')">One more thing…</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="question">
+    <span class="float f1">♥</span><span class="float f2">♡</span><span class="float f3">✿</span><span class="float f4">♥</span>
+    <div class="wrap">
+      <div class="question-card">
+        <div class="heart">🥹💗</div>
+        <div class="eyebrow">Okay, here's the question</div>
+        <h1 style="font-size:clamp(2.4rem,7vw,4.2rem)">One more thing…</h1>
+        <h2>Will you be my boyfriend?</h2>
+        <p class="sub">I would really love to make more beautiful memories with you.</p>
+        <div class="btn-row">
+          <button class="btn primary" onclick="showScreen('gallery')">YES! ❤️</button>
+          <button class="btn soft" onclick="sayNo()">NO 🙈</button>
+        </div>
+        <div class="no-message" id="noMessage" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="gallery">
+    <span class="float f1">♡</span><span class="float f2">♥</span><span class="float f3">✿</span>
+    <div class="gallery-wrap">
+      <div class="heart">💞</div>
+      <div class="eyebrow">Our little collection</div>
+      <h1 style="font-size:clamp(2.5rem,7vw,4.4rem)">Us, in moments</h1>
+      <p class="gallery-intro">Every picture holds a little memory. Here's to all the lovely moments we've had — and all the ones still waiting for us.</p>
+      <div class="gallery">
+        <div class="photo" style="--tilt:-2deg"><img src="assets/memory-01.jpg" alt="A memory together"><span>My favourite person ♡</span></div>
+        <div class="photo" style="--tilt:1.5deg"><img src="assets/memory-02.jpg" alt="A memory"><span>That smile</span></div>
+        <div class="photo" style="--tilt:-1deg"><img src="assets/memory-03.jpg" alt="A memory"><span>Little moments</span></div>
+        <div class="photo" style="--tilt:2deg"><img src="assets/memory-04.jpg" alt="A memory"><span>Handsome you</span></div>
+        <div class="photo" style="--tilt:-1.5deg"><img src="assets/memory-05.jpg" alt="A memory"><span>Making memories</span></div>
+        <div class="photo" style="--tilt:1deg"><img src="assets/memory-06.jpg" alt="A memory"><span>My happy place</span></div>
+        <div class="photo" style="--tilt:2deg"><img src="assets/memory-07.jpg" alt="A memory"><span>Just us</span></div>
+        <div class="photo" style="--tilt:-2deg"><img src="assets/memory-08.jpg" alt="A memory"><span>More to come</span></div>
+        <div class="photo" style="--tilt:1deg"><img src="assets/memory-09.jpg" alt="A memory"><span>Always a favourite</span></div>
+      </div>
+      <div class="end-note">I choose you, HarryJay. ♡</div>
+      <p style="color:#a46b7d">Here's to something lasting, gentle, fun and beautiful.</p>
+      <button class="back" onclick="showScreen('welcome')">Read it all again ↺</button>
+    </div>
+  </section>
+
+  <script>
+    function showScreen(id){
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function sayNo(){
+      const messages=[
+        "Aww, don't leave me hanging… think about it one more time? 🥺",
+        "I'll still be smiling while you think about it. 💗",
+        "No pressure, sweetheart. Just know you're special to me. ♡"
+      ];
+      const el=document.getElementById('noMessage');
+      el.textContent=messages[Math.floor(Math.random()*messages.length)];
+    }
+  </script>
+</body>
+</html>
